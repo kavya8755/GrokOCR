@@ -37,3 +37,5 @@ async def invoke(req: AgentRequest) -> dict[str, Any]:
         "reply": f"[AGENT_STUB:{req.agent_id}] Received: {req.message}",
     }
 
+
+# %%

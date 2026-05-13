@@ -22,7 +22,7 @@ log = get_logger(service="chat-service")
 app = FastAPI(title="GrokOCR Chat Service", version="0.1.0")
 llm = LLMManager()
 
-
+#Change the main file to use the new LLMManager and system prompt routing based on department. The /completion endpoint should take a department, message, and session_id, retrieve the conversation history from Redis, and return a completion from the LLM. The /ws endpoint should handle WebSocket connections for streaming chat completions, including authentication via JWT and routing messages to the appropriate system prompt based on department.
 def redis_client() -> Redis:
     return Redis.from_url(settings.redis_url, decode_responses=True)
 
