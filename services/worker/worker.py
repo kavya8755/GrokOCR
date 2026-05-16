@@ -15,7 +15,7 @@ log = get_logger(service="worker")
 
 celery_app = Celery("grokocr-worker", broker=settings.redis_url, backend=settings.redis_url)
 
-
+# Example task, replace with actual document processing pipeline tasks.
 @celery_app.task(name="pipeline.process_document")
 def process_document(document_id: str, stored_path: str) -> dict[str, Any]:
     """
